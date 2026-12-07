@@ -1,0 +1,7 @@
+# Build output (contains absolute local paths)
+.build/
+build/
+.swiftpm/
+
+# macOS
+.DS_Store
