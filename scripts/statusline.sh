@@ -7,7 +7,21 @@
 dir="$HOME/.claude/usagebar"
 input=$(cat)
 
-limits=$(printf '%s' "$input" | /usr/bin/jq -c '.rate_limits // empty' 2>/dev/null)
+# Find jq. Recent macOS ships /usr/bin/jq; Homebrew installs it elsewhere, and
+# PATH can be minimal when Claude Code is started outside a terminal.
+JQ=""
+for candidate in /usr/bin/jq /opt/homebrew/bin/jq /usr/local/bin/jq "$(command -v jq 2>/dev/null)"; do
+    if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+        JQ=$candidate
+        break
+    fi
+done
+if [ -z "$JQ" ]; then
+    echo "UsageBar: jq가 없어 사용량을 저장하지 못합니다"
+    exit 0
+fi
+
+limits=$(printf '%s' "$input" | "$JQ" -c '.rate_limits // empty' 2>/dev/null)
 if [ -n "$limits" ] && [ "$limits" != "null" ] && [ "$limits" != "{}" ]; then
     mkdir -p "$dir"
     tmp="$dir/.rate_limits.$$"
@@ -19,7 +33,7 @@ if [ -n "$limits" ] && [ "$limits" != "null" ] && [ "$limits" != "{}" ]; then
     fi
 fi
 
-printf '%s' "$input" | /usr/bin/jq -r '
+printf '%s' "$input" | "$JQ" -r '
   [ (.model.display_name // empty),
     (.rate_limits.five_hour.used_percentage // empty | "5h \(round)%"),
     (.rate_limits.seven_day.used_percentage // empty | "7d \(round)%")
