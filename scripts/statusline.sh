@@ -34,7 +34,7 @@ if [ -n "$limits" ] && [ "$limits" != "null" ] && [ "$limits" != "{}" ]; then
 fi
 
 printf '%s' "$input" | "$JQ" -r '
-  [ (.model.display_name // empty),
+  [ ([.model.display_name, .effort.level] | map(select(. != null and . != "")) | join(" ") | select(. != "")),
     (.rate_limits.five_hour.used_percentage // empty | "5h \(round)%"),
     (.rate_limits.seven_day.used_percentage // empty | "7d \(round)%")
   ] | join(" | ")' 2>/dev/null

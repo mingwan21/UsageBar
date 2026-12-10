@@ -77,7 +77,7 @@ open /Applications/UsageBar.app
 
 ## Claude Code 한도 설정
 
-Claude Code는 플랜 한도 사용률을 로컬 파일에 남기지 않고, 상태줄(statusline) 명령에만 넘겨줍니다. `scripts/statusline.sh`는 이 값을 `~/.claude/usagebar/rate_limits.json`에 저장하고, 상태줄에 모델과 사용률을 한 줄로 출력합니다.
+Claude Code는 플랜 한도 사용률을 로컬 파일에 남기지 않고, 상태줄(statusline) 명령에만 넘겨줍니다. `scripts/statusline.sh`는 이 값을 `~/.claude/usagebar/rate_limits.json`에 저장하고, 상태줄에 모델, effort, 사용률을 한 줄로 출력합니다.
 
 ```sh
 mkdir -p ~/.claude/usagebar
